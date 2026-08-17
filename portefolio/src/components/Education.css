@@ -1,0 +1,431 @@
+.education {
+  position: relative;
+  background: var(--paper-dim);
+  padding: 110px 0;
+  overflow: hidden;
+}
+
+/* =========================
+   EDUCATION TIMELINE
+========================= */
+
+.education__log {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  position: relative;
+}
+
+/* =========================
+   ITEM
+========================= */
+
+.education__commit {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  column-gap: 24px;
+
+  position: relative;
+  padding-bottom: 48px;
+}
+
+.education__commit:last-child {
+  padding-bottom: 0;
+}
+
+/* =========================
+   TIMELINE NODE
+========================= */
+
+.education__node {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  width: 42px;
+}
+
+/* vertical line */
+
+.education__node::before {
+  content: "";
+
+  position: absolute;
+
+  top: 22px;
+  bottom: -48px;
+  left: 50%;
+
+  width: 1px;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    to bottom,
+    rgba(108, 76, 245, 0.5),
+    rgba(108, 76, 245, 0.08)
+  );
+}
+
+.education__commit:last-child .education__node::before {
+  display: none;
+}
+
+/* =========================
+   DOT
+========================= */
+
+.education__dot {
+  position: relative;
+  z-index: 2;
+
+  width: 14px;
+  height: 14px;
+
+  margin-top: 4px;
+
+  border-radius: 50%;
+
+  background: var(--paper-dim);
+
+  border: 2px solid var(--violet);
+
+  box-shadow:
+    0 0 0 6px rgba(108, 76, 245, 0.07);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* active */
+
+.education__commit--current .education__dot {
+  background: var(--violet);
+
+  box-shadow:
+    0 0 0 6px rgba(108, 76, 245, 0.1),
+    0 0 24px rgba(108, 76, 245, 0.25);
+}
+
+.education__commit:hover .education__dot {
+  transform: scale(1.15);
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.education__content {
+  position: relative;
+
+  padding: 26px 30px;
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.72);
+
+  border: 1px solid rgba(30, 25, 55, 0.07);
+
+  box-shadow:
+    0 8px 30px rgba(30, 25, 55, 0.045);
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* subtle violet accent */
+
+.education__content::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+
+  width: 3px;
+
+  border-radius: 0 4px 4px 0;
+
+  background: linear-gradient(
+    to bottom,
+    var(--violet),
+    rgba(108, 76, 245, 0.15)
+  );
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+}
+
+.education__commit:hover .education__content {
+  transform: translateX(5px);
+
+  border-color: rgba(108, 76, 245, 0.16);
+
+  box-shadow:
+    0 16px 42px rgba(30, 25, 55, 0.08);
+}
+
+.education__commit:hover .education__content::before {
+  opacity: 1;
+}
+
+/* =========================
+   TOP ROW
+========================= */
+
+.education__row {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 9px;
+}
+
+/* =========================
+   GIT HASH
+========================= */
+
+.education__hash {
+  display: inline-flex;
+
+  align-items: center;
+
+  font-family: var(--font-mono);
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.3px;
+
+  color: #bcb6ce;
+
+  background: #17151f;
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.education__title {
+  margin: 0;
+
+  font-size: 19px;
+
+  line-height: 1.4;
+
+  font-weight: 650;
+
+  letter-spacing: -0.35px;
+
+  color: var(--text-on-paper);
+}
+
+/* =========================
+   BADGE
+========================= */
+
+.education__badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  height: 24px;
+
+  padding: 0 10px;
+
+  border-radius: 999px;
+
+  font-family: var(--font-mono);
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.25px;
+
+  color: var(--violet-deep);
+
+  background: rgba(108, 76, 245, 0.08);
+
+  border: 1px solid rgba(108, 76, 245, 0.14);
+}
+
+/* current badge */
+
+.education__commit--current .education__badge {
+  color: #fff;
+
+  background: var(--violet);
+
+  border-color: var(--violet);
+
+  box-shadow:
+    0 5px 15px rgba(108, 76, 245, 0.18);
+}
+
+/* =========================
+   META
+========================= */
+
+.education__meta {
+  margin: 0;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  color: var(--text-on-paper-dim);
+}
+
+/* =========================
+   CURRENT CARD
+========================= */
+
+.education__commit--current .education__content {
+  border-color: rgba(108, 76, 245, 0.18);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(108, 76, 245, 0.055),
+      rgba(255, 255, 255, 0.8)
+    );
+
+  box-shadow:
+    0 12px 38px rgba(108, 76, 245, 0.07);
+}
+
+.education__commit--current .education__content::before {
+  opacity: 1;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+  .education {
+    padding: 80px 20px;
+  }
+
+  .education__commit {
+    grid-template-columns: 28px 1fr;
+    column-gap: 16px;
+
+    padding-bottom: 36px;
+  }
+
+  .education__node {
+    width: 28px;
+  }
+
+  .education__node::before {
+    bottom: -36px;
+  }
+
+  .education__content {
+    padding: 21px 20px;
+  }
+
+  .education__title {
+    font-size: 17px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .education {
+    padding: 65px 14px;
+  }
+
+  .education__commit {
+    grid-template-columns: 22px 1fr;
+    column-gap: 13px;
+  }
+
+  .education__node {
+    width: 22px;
+  }
+
+  .education__dot {
+    width: 12px;
+    height: 12px;
+
+    margin-top: 5px;
+
+    box-shadow:
+      0 0 0 4px rgba(108, 76, 245, 0.07);
+  }
+
+  .education__content {
+    padding: 18px 17px;
+    border-radius: 13px;
+  }
+
+  .education__content::before {
+    top: 14px;
+    bottom: 14px;
+  }
+
+  .education__row {
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+
+  .education__hash {
+    font-size: 9.5px;
+    padding: 4px 7px;
+  }
+
+  .education__title {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .education__badge {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .education__meta {
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .education__content,
+  .education__dot,
+  .education__content::before {
+    transition: none;
+  }
+}

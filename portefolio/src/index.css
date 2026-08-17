@@ -1,0 +1,148 @@
+:root {
+  /* Palette */
+  --ink: #0a0a14;
+  --ink-soft: #14121f;
+  --ink-card: #1b1830;
+  --ink-line: #2c2745;
+  --paper: #faf8fc;
+  --paper-dim: #f1edf7;
+  --violet: #6c4cf5;
+  --violet-bright: #8b6cff;
+  --violet-deep: #3a2a99;
+  --rose: #f2b8c6;
+  --mist: #b7afd9;
+  --text-on-ink: #ece8f8;
+  --text-on-ink-dim: #9c93be;
+  --text-on-paper: #171426;
+  --text-on-paper-dim: #5c5578;
+
+  /* Type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  --max-width: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text-on-paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.section {
+  padding: 120px 32px;
+}
+
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--violet);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--violet);
+}
+
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+  color: var(--text-on-paper);
+  margin-bottom: 16px;
+}
+
+.section-title--on-ink {
+  color: var(--text-on-ink);
+}
+
+.section-lede {
+  font-size: 17px;
+  color: var(--text-on-paper-dim);
+  max-width: 560px;
+  margin-bottom: 56px;
+}
+
+.section-lede--on-ink {
+  color: var(--text-on-ink-dim);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 20px;
+  }
+}
